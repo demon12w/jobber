@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: narrate_queue_pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: narrate
+      POSTGRES_PASSWORD: narrate
+      POSTGRES_DB: narrate_queue
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U narrate -d narrate_queue"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
